@@ -2418,7 +2418,10 @@ merge's view weights, with the sync, reconcile, export and chalk-mark numbers be
 the errors against the truth per session: the six rendered sessions' speed and leg-joint errors from
 `docs/jointfit.json` beside the real recording's walked distance from `docs/chalk_walk.json` (merge +7 %, joint
 fit +13 % of the measured 4.11 m). `tools/make_site_data.py` writes the site's data from a finished dry run and a
-finished run of the two-camera example: numbers only, no pixels, no machine paths. The page is one file with
+finished run of the two-camera example: numbers only, no pixels, no machine paths. On 2026-11-21 the panel and the hero demo moved to the recording's head-cut variant (the side
+view cut below the head, as a lab camera does: the published half-size clip of it, lifted in the round-11 run on the
+full-size composite with its keypoints scaled by half), and the results chart carries both real rows, full view and
+head cut (+7 / +13 % and +15 / +22 % on the walked distance). The page is one file with
 inline CSS and script, three.js from a CDN for the body, both themes, phone width; the clip seeks only on a server
 that honours byte ranges, which GitHub Pages does and python's `http.server` does not.
 
