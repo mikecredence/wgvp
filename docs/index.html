@@ -153,7 +153,7 @@ footer .wrap { display: grid; gap: 8px; }
     <p class="muted">It runs on the data owner's own computer, needs no network, and ships only pose-level derivatives. No video frame leaves the site.</p>
     <div class="cta"><a class="btn primary" href="#walker">See how it works</a><a class="btn" href="https://github.com/mikecredence/wgvp#quick-start">Quick start</a><a class="btn" href="https://github.com/mikecredence/wgvp/blob/main/docs/results.md">Measured results</a></div>
   </div>
-  <figure><img src="demos/OWN03_preview.webp" alt="The demo video of a two-camera recording: both views with the lifter's input, the reconstructed body in each, and the timelines below" width="1120" height="1400"><figcaption>A real two-camera recording of one of us: the two views with what the lifter was given, the body each view produced, and the merged timeline. Rendered by the pipeline's own demo.</figcaption></figure>
+  <figure><a href="demos/OWN03_headcut_demo.mp4" style="border:0"><img src="demos/OWN03_headcut_preview.webp" alt="The demo video of a two-camera recording whose side view is cut below the head: both views with the lifter's input, the body each view produced, and the timelines below" width="592" height="506"></a><figcaption>A real two-camera recording of one of us, the side camera cutting the head off as a lab camera does: the two views with what the lifter was given, the body each view produced, and the merged timeline. Rendered by the pipeline's own demo; click for the video.</figcaption></figure>
 </div></section>
 
 <section id="how"><div class="wrap">
@@ -207,7 +207,7 @@ footer .wrap { display: grid; gap: 8px; }
 <section id="views"><div class="wrap">
   <div class="eyebrow">Interactive, stage 5 and 6</div>
   <h2>Two views, one body</h2>
-  <p class="muted" style="margin-top:10px">A real two-camera recording of one of us, walking back and forth between two chalk marks a measured distance apart, in the layout the lab uses: a side camera on the left panel, a camera ahead on the right. The tracker's keypoints are drawn over the video. The body on the right is the recording's training target, one body fitted to both views' keypoints at once, which you can turn; each bone is coloured by how much each view vouched for that joint in that frame.</p>
+  <p class="muted" style="margin-top:10px">A real two-camera recording of one of us, walking back and forth between two chalk marks a measured distance apart, in the layout the lab uses: a side camera on the left panel, cut below the head as a lab camera is, and a camera ahead on the right. The tracker's keypoints are drawn over the video. The body on the right is the recording's training target, one body fitted to both views' keypoints at once, which you can turn; each bone is coloured by how much each view vouched for that joint in that frame.</p>
   <div class="panel">
     <div class="controls">
       <button class="btn" id="play" type="button">Play</button>
@@ -215,7 +215,7 @@ footer .wrap { display: grid; gap: 8px; }
       <div class="legend"><span><span class="sw" style="background:var(--left)"></span>left view keypoints</span><span><span class="sw" style="background:var(--right)"></span>right view keypoints</span><span><span class="sw grad"></span>target body: right view's share to left view's share</span></div>
     </div>
     <div class="two">
-      <div class="viewer"><div class="videobox"><video id="vid" src="site/OWN03_SP.mp4" muted playsinline preload="auto"></video><canvas id="ov" width="758" height="480"></canvas></div></div>
+      <div class="viewer"><div class="videobox"><video id="vid" src="site/OWN03_headcut_SP.mp4" muted playsinline preload="auto"></video><canvas id="ov" width="758" height="480"></canvas></div></div>
       <div class="viewer"><div id="three" aria-label="the merged 3D body; drag to turn, scroll to zoom"></div></div>
     </div>
     <canvas class="chart" id="timeline" width="1040" height="90" role="img" aria-label="timeline: the exported frames and the walker's path"></canvas>
@@ -242,7 +242,7 @@ footer .wrap { display: grid; gap: 8px; }
 <section id="measured"><div class="wrap">
   <div class="eyebrow">Measured</div>
   <h2>Results on rendered truth and one real recording</h2>
-  <p class="muted" style="margin-top:10px">Six two-view sessions were rendered from real walks with a known pose in every frame, a known sensor offset, a decoy walker, an operator and a bystander. The real recording is the chalk walk above, where the truth is the distance between the marks. Real clinic video against a real sensor has not been run yet; that is the next test.</p>
+  <p class="muted" style="margin-top:10px">Six two-view sessions were rendered from real walks with a known pose in every frame, a known sensor offset, a decoy walker, an operator and a bystander. The real recording is the chalk walk above, where the truth is the distance between the marks; it was run twice, with the side view whole and cut below the head. Real clinic video against a real sensor has not been run yet; that is the next test.</p>
   <div class="panel tablewrap">
     <table class="measured">
       <thead><tr><th>Stage</th><th>Result</th><th>Measured on</th></tr></thead>
@@ -253,7 +253,7 @@ footer .wrap { display: grid; gap: 8px; }
         <tr><td>Merged leg joints against the truth</td><td class="num">9.7 deg median</td><td>the rendered sessions; the joint fit 9.4 deg</td></tr>
         <tr><td>Merged root against the truth</td><td class="num">10.6 deg median</td><td>after one constant heading per recording; no yaw left in the heading-relative root</td></tr>
         <tr><td>The two views' own lifts, leg joints apart</td><td class="num">8.2 deg median</td><td>rendered; 7.7 deg on the real recording</td></tr>
-        <tr><td>Walked distance against the chalk marks</td><td class="num">+7 % merge, +13 % fit</td><td>the real recording, 4.11 m measured, four passes</td></tr>
+        <tr><td>Walked distance against the chalk marks</td><td class="num">+7 % merge, +13 % fit</td><td>the real recording with the side view whole, 4.11 m measured, four passes; +15 % and +22 % with the side view cut below the head</td></tr>
         <tr><td>Body height against the subject</td><td class="num">+5 to +8 %</td><td>the real recording, 1.65 m measured; the lifter's scale on a real person is not yet pinned down</td></tr>
         <tr><td>Lift on a CPU against the same lift on a GPU</td><td class="num">0.08 deg at the 99th pct.</td><td>one recording, every joint angle; about 35 s per second of video per view on four cores</td></tr>
       </tbody>
@@ -261,7 +261,7 @@ footer .wrap { display: grid; gap: 8px; }
   </div>
   <div class="panel">
     <div class="two">
-      <div><h3>Scale of the walk, estimated over true</h3><p class="note" style="margin:6px 0 10px">Mean walking speed on the six rendered sessions, where the truth is exact, and the distance walked between the chalk marks on the real recording. 1.00 is the truth; the real recording's bars carry their values.</p><div class="chartbox"><canvas class="chart" id="c_scale" width="520" height="260" role="img" aria-label="estimated over true scale of the walk per session, merge and joint fit"></canvas><div class="tip" id="t_scale" hidden></div></div></div>
+      <div><h3>Scale of the walk, estimated over true</h3><p class="note" style="margin:6px 0 10px">Mean walking speed on the six rendered sessions, where the truth is exact, and the distance walked between the chalk marks on the real recording, with the side view whole and cut below the head. 1.00 is the truth; the real bars carry their values.</p><div class="chartbox"><canvas class="chart" id="c_scale" width="520" height="260" role="img" aria-label="estimated over true scale of the walk per session, merge and joint fit"></canvas><div class="tip" id="t_scale" hidden></div></div></div>
       <div><h3>Leg joints against the truth</h3><p class="note" style="margin:6px 0 10px">Median three-axis error of the leg joints on the rendered sessions, where the truth is a pose per frame. The real recording has no joint truth; its two views' own lifts agree to <span id="own03legs">…</span> deg median.</p><div class="chartbox"><canvas class="chart" id="c_legs" width="520" height="260" role="img" aria-label="median leg-joint error per rendered session, merge and joint fit"></canvas><div class="tip" id="t_legs" hidden></div></div></div>
     </div>
     <div class="legend"><span><span class="sw" style="background:var(--left)"></span>merge: each joint from the view that could vouch for it</span><span><span class="sw" style="background:var(--right)"></span>joint fit: one body fitted to both views at once</span><span class="muted">hover a bar for its value</span></div>
@@ -448,16 +448,16 @@ function groupedBars(id, rows, keys, opts) {
     keys.forEach((k, j) => { const v = r[k]; if (v == null) return; const x = x0 + j * (bw + 2); const base = Y(Math.max(y0, Math.min(opts.base, y1))), top = Y(Math.max(y0, Math.min(v, y1))); const yy = Math.min(base, top), hh = Math.max(2, Math.abs(base - top));
       ctx.fillStyle = colors[j]; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, yy, bw, hh, 3) : ctx.rect(x, yy, bw, hh); ctx.fill(); rects.push({ x, y: yy, w: bw, h: hh, label: r.label, name: opts.names[j], v });
       if (r.kind === "real") { ctx.fillStyle = css("--fg"); ctx.textAlign = "center"; ctx.fillText(opts.fmt(v), x + bw / 2, (v >= opts.base ? top : base) - 5); ctx.textAlign = "left"; } });
-    ctx.fillStyle = r.kind === "real" ? css("--fg") : css("--fg2"); ctx.textAlign = "center"; ctx.fillText(r.id, L + slot * (i + 0.5), h - 26); ctx.font = "11px " + css("--sans"); ctx.fillText(r.kind === "real" ? "real" : r.short, L + slot * (i + 0.5), h - 10); ctx.font = "12px " + css("--mono"); ctx.textAlign = "left"; });
+    ctx.fillStyle = r.kind === "real" ? css("--fg") : css("--fg2"); ctx.textAlign = "center"; ctx.fillText(r.id, L + slot * (i + 0.5), h - 26); ctx.font = "11px " + css("--sans"); if (slot >= 68 || r.kind === "real") ctx.fillText(r.short, L + slot * (i + 0.5), h - 10); ctx.font = "12px " + css("--mono"); ctx.textAlign = "left"; });
   charts[id] = rects;
   if (!c.dataset.hover) { c.dataset.hover = "1"; c.addEventListener("mousemove", e => { const b = c.getBoundingClientRect(); const x = e.clientX - b.left, y = e.clientY - b.top; const hit = (charts[id] || []).find(r => x >= r.x - 2 && x <= r.x + r.w + 2 && y >= r.y - 6 && y <= r.y + r.h + 6); if (!hit) { tip.hidden = true; return; } tip.hidden = false; tip.textContent = `${hit.label} · ${hit.name} ${opts.fmt(hit.v)}`; tip.style.left = Math.min(x + 12, b.width - 200) + "px"; tip.style.top = Math.max(0, y - 34) + "px"; }); c.addEventListener("mouseleave", () => { tip.hidden = true; }); }
 }
 function drawResults() {
-  if (!RES) return; const rows = RES.sessions.map(r => ({ ...r, short: (r.label.split(" ").slice(1).join(" ")).replace("self-paced walk", "self-paced").replace("timed up and go", "TUG").replace("walk on the mat", "mat walk") }));
+  if (!RES) return; const rows = RES.sessions.map(r => ({ ...r, id: r.kind === "real" ? "OWN03" : r.id, short: r.kind === "real" ? (r.panel ? "head cut" : "full view") : (r.label.split(" ").slice(1).join(" ")).replace("self-paced walk", "self-paced").replace("timed up and go", "TUG").replace("walk on the mat", "mat walk") }));
   groupedBars("c_scale", rows, ["merge_speed_ratio", "fit_speed_ratio"], { ymin: 0.8, ymax: 1.2, step: 0.1, ref: 1.0, base: 1.0, fmt: v => v.toFixed(2), names: ["merge", "joint fit"] });
   groupedBars("c_legs", rows.filter(r => r.kind === "rendered"), ["merge_rot_legs", "fit_rot_legs"], { ymin: 0, ymax: 20, step: 5, ref: null, base: 0, fmt: v => v.toFixed(1) + " deg", names: ["merge", "joint fit"] });
 }
-fetch("site/results.json").then(r => r.json()).then(d => { RES = d; drawResults(); const real = d.sessions.find(s => s.kind === "real"); if (real && $("#chalkv")) { $("#chalkv").textContent = "+" + Math.round((real.fit_speed_ratio - 1) * 100) + " %"; $("#chalks").textContent = `walked distance, the fit's estimate over the measured ${real.truth_m.toFixed(2)} m, ${real.passes} passes; the merge reads +${Math.round((real.merge_speed_ratio - 1) * 100)} %`; } }).catch(() => {});
+fetch("site/results.json").then(r => r.json()).then(d => { RES = d; drawResults(); const real = d.sessions.find(s => s.kind === "real" && s.panel) || d.sessions.find(s => s.kind === "real"); if (real && $("#chalkv")) { $("#chalkv").textContent = "+" + Math.round((real.fit_speed_ratio - 1) * 100) + " %"; $("#chalks").textContent = `walked distance, the fit's estimate over the measured ${real.truth_m.toFixed(2)} m, ${real.passes} passes; the merge reads +${Math.round((real.merge_speed_ratio - 1) * 100)} %, and the same clip with the side view whole gives +${Math.round((d.sessions.find(s => s.kind === "real" && !s.panel).fit_speed_ratio - 1) * 100)} % for the fit`; } }).catch(() => {});
 fetch("site/two_views.json").then(() => {}).catch(() => {});
 function redrawAll() { drawSignals(); drawLagChart(); updateRtable(); drawOverlay(); drawTimeline(); updateBody(); drawResults(); }
 window.addEventListener("resize", () => { drawSignals(); drawLagChart(); drawResults(); });
